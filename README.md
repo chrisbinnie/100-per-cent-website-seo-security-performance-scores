@@ -2,7 +2,7 @@
 
 Learn how to achieve perfect scores for website security, performance and SEO using AWS S3 and CloudFront, plus some of the gotchas. This article shows real-world examples achieving A+ SSL Labs, 100% PageSpeed and 125/100 Mozilla Observatory scores. I hope you find it useful.
 
-**Last Updated:** 6th July 2026
+**Last Updated:** 12th December 2026
 **Author:** Chris Binnie, cybersecurity consultant, author & writer
 
 ---
@@ -13,7 +13,7 @@ Achieving enterprise-level website security, performance and SEO scores is not o
 
 - **SSL Labs Grade:** A+
 - **Mozilla HTTP Observatory:** 120/100 (perfect score)
-- **Google PageSpeed:** 100/100 (both mobile and desktop)
+- **Google PageSpeed:** 100/100 (both mobile and desktop and 3/3 for agentic browsing)
 - **Google Lighthouse:** 100% across all metrics
 - **Security Headers:** All 11 critical headers properly configured
 
