@@ -2,37 +2,47 @@
 
 Learn how to achieve perfect scores for website security, performance and SEO using AWS S3 and CloudFront, plus some of the gotchas. This article shows real-world examples achieving A+ SSL Labs, 100% PageSpeed and 125/100 Mozilla Observatory scores. I hope you find it useful.
 
-**Last Updated:** 12th December 2026
+
+**Plain English version:** [a short version of this guide in plain English](plain-english.md)
+
+**Last Updated:** 20th December 2026<br>
+
+
+=======
+
+
 **Author:** Chris Binnie, cybersecurity consultant, author & writer
 
 ---
 
 ## Introduction
 
-Achieving enterprise-level website security, performance and SEO scores is not only possible but somewhat surprisingly it's really cost-effective. The information in this guide was hard-won and demonstrates how to build websites that achieve:
+Achieving enterprise-level website security, performance and SEO scores is not only possible but, somewhat surprisingly, really cost-effective. The information in this guide was hard-won and demonstrates how to build websites that achieve:
 
 - **SSL Labs Grade:** A+
-- **Mozilla HTTP Observatory:** 120/100 (perfect score)
+
+- **Mozilla HTTP Observatory:** 125/100 (the scale awards bonus points above 100)
 - **Google PageSpeed:** 100/100 (both mobile and desktop and 3/3 for agentic browsing)
-- **Google Lighthouse:** 100% across all metrics
-- **Security Headers:** All 11 critical headers properly configured
+- **Google Lighthouse:** 100 for Performance, Best Practices and SEO; 94 for Accessibility (see the 2026 update at the end)
+- **Security Headers:** Nine security headers configured (listed in the case study below)
+
 
 **⚠️ Important:** The code examples and configurations in this guide are only for reference. Improper configuration of security headers, CloudFront Functions or AWS services can cause downtime or introduce security vulnerabilities. Use the information in this article at your own risk; you have been suitably warned!
 
-Update! If you are interested in learning for free about AI Security, Linux & Kubernetes try my new sites, follow the footer links on: [getjailbroken](https://www.getjailbroken.com).
+Update! If you'd like to learn about AI security, Linux and Kubernetes for free, try my new sites: follow the footer links on [getjailbroken](https://www.getjailbroken.com).
 
 ---
 
-This page focuses on two real-world examples ([chrisbinnie.com](https://www.chrisbinnie.com) and [chrisbinnie.co.uk](https://www.chrisbinnie.co.uk)) and following some unwelcome eyestrain shares the architecture, configuration and implementation strategies that deliver enterprise-level results whilst maintaining costs of only around $1-$2 monthly (excluding annual Domain Name fees).
+This page focuses on two real-world examples ([chrisbinnie.com](https://www.chrisbinnie.com) and [chrisbinnie.co.uk](https://www.chrisbinnie.co.uk)) and, after some unwelcome eyestrain, shares the architecture, configuration and implementation strategies behind them. They deliver enterprise-level results for only around $1-$2 a month (excluding annual domain name fees).
 
 ---
 
 ## Table of Contents
 
 1. [Creating The Perfect Website: Security, Performance & SEO](#the-perfect-website-trinity)
-2. [Architecture Foundation: Why Static Sites Win](#architecture-foundation)
+2. [Architecture: Why Static Sites Win](#architecture-foundation)
 3. [AWS Infrastructure Setup: S3 and CloudFront](#aws-infrastructure-setup)
-4. [Security Implementation: Achieving A+ Ratings](#security-implementation)
+4. [Security Headers: The Real-World Configuration](#security-headers)
 5. [Performance Optimisation: 100% PageSpeed Scores](#performance-optimisation)
 6. [SEO Excellence: Technical Foundations](#seo-excellence)
 7. [Real-World Case Studies](#real-world-case-studies)
@@ -43,7 +53,7 @@ This page focuses on two real-world examples ([chrisbinnie.com](https://www.chri
 
 ## Creating The Perfect Website: Security, Performance & SEO {#the-perfect-website-trinity}
 
-Modern websites face a challenging paradox: it's really tricky to get it right. Users demand instant loading times and seamless experiences, whilst security threats grow increasingly sophisticated. Search engines prioritise both security and performance in their ranking algorithms, making these three pillars—security, performance and SEO—fundamentally interconnected.
+Modern websites face a real challenge: getting all of this right at once is tricky. Users expect pages to load instantly and work smoothly, whilst security threats grow ever more sophisticated. Search engines weigh both security and performance when ranking pages, so the three pillars—security, performance and SEO—are closely linked.
 
 ### Why Traditional Approaches Fail
 
@@ -61,16 +71,16 @@ The solution lies in architectural simplicity: **static sites with modern securi
 
 **Security** encompasses protecting your website and users from threats including cross-site scripting (XSS), clickjacking, man-in-the-middle attacks and data breaches. Perfect security requires properly configured TLS/SSL, comprehensive HTTP security headers and minimal attack surface.
 
-**Performance** measures how quickly your website loads and becomes interactive. Core Web Vitals—Largest Contentful Paint (LCP), First Input Delay (FID) and Cumulative Layout Shift (CLS)—directly impact user experience and search rankings.
+**Performance** measures how quickly your website loads and becomes interactive. Core Web Vitals—Largest Contentful Paint (LCP), Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS)—directly affect user experience and search rankings. (INP replaced First Input Delay in March 2024.)
 
 **SEO** (Search Engine Optimisation) determines your website's visibility in search results. Technical SEO requires fast loading times, mobile optimisation, proper schema markup and secure connections—all factors that overlap with security and performance.
 
 
 ---
 
-## Architecture: And Why Static Sites Win {#architecture-foundation}
+## Architecture: Why Static Sites Win {#architecture-foundation}
 
-Static websites represent the optimal architecture for achieving perfect security, performance and SEO scores. Unlike dynamic sites requiring server-side processing, databases and complex application logic, static sites serve pre-rendered HTML, CSS and JavaScript files directly to users. The factors influencing the design were firstly to avoid absolutely all library dependencies (to stop the ever-growing number of supply chain attacks) and secondly show some simple functionality, but keep any javascript or CSS as secure and clean as possible. It was frustrating at times but after the initial headaches the sites work well in most browsers and on both mobiles and desktops.
+Static websites represent the optimal architecture for achieving perfect security, performance and SEO scores. Unlike dynamic sites requiring server-side processing, databases and complex application logic, static sites serve pre-rendered HTML, CSS and JavaScript files directly to users. Two goals shaped the design. First, avoid absolutely all library dependencies, to stay clear of the ever-growing number of supply chain attacks. Second, still offer some simple functionality while keeping the JavaScript and CSS as secure and clean as possible. It was frustrating at times, but after the initial headaches the sites work well in most browsers, on both mobile and desktop.
 
 ### The Static Site Advantage
 
@@ -83,7 +93,7 @@ Static websites represent the optimal architecture for achieving perfect securit
 **Performance Benefits:**
 - **Instant serving:** No database queries or server-side rendering
 - **Efficient caching:** Static files cache perfectly at CDN edge locations
-- **Minimal payload:** Typically 20-50KB total vs 2-3MB for typical CMS sites
+- **Minimal payload:** Often 20-50 KB in total, against 2-3 MB for many CMS sites
 - **Fast TTFB:** Time To First Byte under 20ms with proper CDN configuration achieves enterprise-level performance
 
 **SEO Benefits:**
@@ -177,22 +187,15 @@ Create minimal, semantic HTML:
     <meta name="description" content="Expert cybersecurity guidance and Linux server security resources">
     <title>Linux Server Security | Chris Binnie</title>
     
-    <!-- Preconnect to improve performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    
-    <!-- Critical CSS inline -->
-    <style>
-        /* Critical above-the-fold styles */
-        body { margin: 0; font-family: system-ui, sans-serif; }
-        header { background: #1a1a1a; color: #fff; padding: 1rem; }
-    </style>
-    
-    <!-- Defer non-critical CSS -->
-    <link rel="stylesheet" href="/styles.css" media="print" onload="this.media='all'">
+    <!-- One small same-origin stylesheet: allowed by style-src 'self' -->
+    <link rel="stylesheet" href="/styles.css">
     
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- defer: found early by the preload scanner, runs after parsing -->
+    <script src="/script.js" defer></script>
 </head>
 <body>
     <header>
@@ -202,20 +205,19 @@ Create minimal, semantic HTML:
     <main>
         <!-- Content here -->
     </main>
-    
-    <!-- Defer JavaScript -->
-    <script src="/script.js" defer></script>
 </body>
 </html>
 ```
 
 **Key optimisations:**
-- Inline critical CSS to eliminate render-blocking resources
-- Defer non-critical CSS loading
-- Place JavaScript at end with `defer` attribute
+- Keep CSS small and on your own origin; over HTTP/2 one extra same-origin request is cheap
+- Put scripts in the `<head>` with `defer`: they download early and still run after the page is parsed (better than the old "scripts at the bottom" rule)
+- Use system fonts (no third-party font origin to connect to, and nothing for `font-src 'self'` to block)
 - Use semantic HTML5 elements
 - Implement proper viewport configuration
 - Add preconnect hints for external resources
+
+**Watch out:** the popular "inline critical CSS, then load the rest with `media="print" onload="this.media='all'"`" pattern does not work under the Content-Security-Policy shown in the case study below. `style-src 'self'` blocks the inline `<style>` block and `script-src 'self'` blocks the inline `onload` handler, so the stylesheet never applies. If you want inline CSS, add its SHA-256 hash to `style-src`.
 
 ### CSS Optimisation
 
@@ -244,10 +246,20 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
-/* Hardware-accelerated animations */
+/* Opacity animates on the compositor; no will-change needed */
 .fade-in {
     animation: fadeIn 0.3s ease-in;
-    will-change: opacity;
+}
+
+/* Respect users who have asked for less motion. A near-zero duration is
+   safer than animation: none, which can leave anything that starts at
+   opacity: 0 invisible for exactly these users */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 @keyframes fadeIn {
@@ -257,11 +269,12 @@ body {
 ```
 
 **Performance principles:**
-- Minimise CSS specificity for faster parsing, watch out for bloating!
+- Keep specificity low so rules are easy to override (selector speed stopped mattering years ago); watch out for bloating!
 - Use CSS custom properties for maintainability
 - Implement mobile-first responsive design
 - Leverage modern layout techniques (Grid, Flexbox)
-- Add `will-change` for animated elements
+- Avoid a permanent `will-change`: it costs memory, and opacity/transform animations are already composited. If used at all, add it just before an animation and remove it after
+- Honour `prefers-reduced-motion`
 
 ### JavaScript Optimisation
 
@@ -318,13 +331,13 @@ if (document.readyState === 'loading') {
 **JavaScript best practices:**
 - Use `requestAnimationFrame` for smooth animations
 - Implement passive event listeners for better scroll performance
-- Leverage Intersection Observer for lazy loading
+- Use native `loading="lazy"` on images; an Intersection Observer with `data-src` is only needed for other lazy work, and hides images from browsers without JavaScript
 - Avoid framework overhead with vanilla JavaScript
 - Minimise DOM manipulation and reflows
 
 ### Image Optimisation
 
-Implement modern image formats and techniques (this route wasn't used, choosing heavily optimised JPGs instead):
+Implement modern image formats and techniques (the example sites don't use this; they use heavily optimised JPEGs instead):
 
 ```html
 <!-- Responsive images with modern formats -->
@@ -340,15 +353,14 @@ Implement modern image formats and techniques (this route wasn't used, choosing 
         alt="Linux server security" 
         width="1200" 
         height="630"
-        loading="lazy"
-        decoding="async">
+        fetchpriority="high">
 </picture>
 ```
 
 **Image guidelines:**
-- Convert images to WebP or AVIF formats (70-80% smaller than JPEG)
+- Convert images to WebP or AVIF formats (often much smaller than JPEG at similar quality; check each image, as savings vary)
 - Specify explicit width and height to prevent layout shift
-- Use `loading="lazy"` for below-the-fold images
+- Use `loading="lazy"` only for below-the-fold images; never lazy-load the hero (it delays Largest Contentful Paint), give it `fetchpriority="high"` instead
 - Implement responsive images with `srcset`
 - Compress images to appropriate quality levels
 
@@ -377,11 +389,15 @@ CloudFront automatically compresses:
 
 Compression reduces file sizes by 70-90% for text-based resources. It's a real eye-opener if you do some Brotli and gzip compression tests. In my experience it makes a big difference to the browsing UX.
 
+The `update-distribution` call above is simplified for illustration; the real command needs the *complete* distribution config plus its ETag, so fetch it with `aws cloudfront get-distribution-config`, set `"Compress": true` in the file, then pass it back with `--distribution-config file://config.json --if-match <ETag>`. (Or tick "Compress objects automatically" in the console.)
+
+CDNs compress on the fly at a moderate level to save CPU. Measured in September 2026, the chrisbinnie.com home page (23,932 bytes) arrives as 5,649 bytes of Brotli, which matches Brotli quality 5 locally; maximum quality (11) would give 4,835. Both are far inside the ~14 KB that fits in the first round trip, so for a page this size there is nothing to gain. On a larger page it can be worth uploading pre-compressed files.
+
 ---
 
 ## SEO Excellence: Technical Foundations {#seo-excellence}
 
-Perfect SEO requires both a technical implementation and content strategy. This section focuses on both technical SEO foundations.
+Perfect SEO needs both technical implementation and a content strategy. This section covers the technical foundations.
 
 ### Schema.org Structured Data
 
@@ -431,9 +447,7 @@ Implement comprehensive meta tags:
 ```html
 <!-- Primary Meta Tags -->
 <title>Linux Server Security: Complete Hardening Guide | Chris Binnie</title>
-<meta name="title" content="Linux Server Security: Complete Hardening Guide">
 <meta name="description" content="Expert Linux server security guidance covering Ubuntu, CentOS, Debian hardening, intrusion detection and defence strategies.">
-<meta name="keywords" content="linux security, server hardening, ubuntu security, centos security">
 <meta name="author" content="Chris Binnie">
 <link rel="canonical" href="https://www.chrisbinnie.com/linux-server-security">
 
@@ -452,6 +466,8 @@ Implement comprehensive meta tags:
 <meta property="twitter:description" content="Expert Linux server security guidance covering Ubuntu, CentOS, Debian hardening, intrusion detection and defence strategies.">
 <meta property="twitter:image" content="https://www.chrisbinnie.com/images/twitter-image.jpg">
 ```
+
+Two tags often seen in older guides are left out on purpose: `<meta name="keywords">` has been ignored by Google since 2009, and `<meta name="title">` is not a standard tag (the `<title>` element does that job).
 
 ### XML Sitemap
 
@@ -475,6 +491,8 @@ Generate and submit an XML sitemap:
 </urlset>
 ```
 
+Google ignores `<changefreq>` and `<priority>`; an accurate `<lastmod>` is the part that is used, so only change it when the page really changes.
+
 Submit to search engines:
 - Google Search Console: https://search.google.com/search-console
 - Bing Webmaster Tools: https://www.bing.com/webmasters
@@ -497,7 +515,7 @@ Disallow: /admin/
 
 ## Real-World Case Studies {#real-world-case-studies}
 
-Despite it being a single-page website, it boasts enterprise-level SEO, performance and security:
+Although chrisbinnie.com is a single-page website, it achieves enterprise-level SEO, performance and security:
 
 ### Case Study: chrisbinnie.com
 
@@ -517,44 +535,18 @@ Despite it being a single-page website, it boasts enterprise-level SEO, performa
 
 **Test Results:**
 
+| Test | Result |
+|---|---|
+| SSL Labs (Qualys) rating | A+ (certificate, protocol support, key exchange and cipher strength) |
+| Mozilla HTTP Observatory | A+, 125/100, 10 of 10 tests passed |
+| PageSpeed Insights: Performance | 100 |
+| PageSpeed Insights: Accessibility | 94 |
+| PageSpeed Insights: Best Practices | 100 |
+| PageSpeed Insights: SEO | 100 |
 
-```
-+-----------------------------------+
-|   SSL Labs (Qualys) Rating        |
-|                                   |
-|            A+                     |
-|                                   |
-|  o Certificate                    |
-|  o Protocol Support               |
-|  o Key Exchange                   |
-|  o Cipher Strength                |
-+-----------------------------------+
-```
+PageSpeed scores are for both mobile and desktop.
 
-```
-+-----------------------------------+
-|  Mozilla HTTP Observatory         |
-|                                   |
-|         A+  125/100               |
-|                                   |
-|    Tests Passed: 10 / 10          |
-+-----------------------------------+
-```
-
-```
-+-----------------------------------+
-|    Google PageSpeed Insights      |
-|                                   |
-|  Performance:      100            |
-|  Accessibility:     94            |
-|  Best Practices:   100            |
-|  SEO:              100            |
-|                                   |
-|  (Both Mobile & Desktop)          |
-+-----------------------------------+
-```
-
-**Security Headers Implemented:**
+### Security Headers Implemented {#security-headers}
 
 ```bash
 $ curl -I https://www.chrisbinnie.com
@@ -582,25 +574,25 @@ cache-control: public, max-age=60, must-revalidate
 x-cache: Hit from cloudfront
 ```
 
+Two of these are worth revisiting. `X-XSS-Protection` is deprecated; modern browsers have removed the XSS auditor, and MDN recommends sending `X-XSS-Protection: 0` or omitting it, relying on the CSP instead. `interest-cohort` in `Permissions-Policy` was Google's FLoC, which was abandoned; Chrome logs an "unrecognized feature" warning for it, so it can be dropped.
+
 **(Very) Rough Estimated Monthly Costs:**
 
-```
-AWS Services (estimated):
-├── S3 Storage (1 GB):                $0.023
-├── S3 Requests (10,000):             $0.01
-├── CloudFront Data Transfer (5 GB):  $0.50
-├── CloudFront Requests (50,000):     $0.06
-├── CloudFront Functions:             $0.01
-└── ACM Certificate:                  $0.00 (free)
-                                      -------
-Total Monthly Cost:                   $0.60
+| AWS service (estimated) | Monthly cost |
+|---|---:|
+| S3 storage (1 GB) | $0.023 |
+| S3 requests (10,000) | $0.01 |
+| CloudFront data transfer (5 GB) | $0.50 |
+| CloudFront requests (50,000) | $0.06 |
+| CloudFront Functions | $0.01 |
+| ACM certificate | $0.00 (free) |
+| **Total** | **$0.60** |
 
-With moderate traffic (50K requests):  $1-$2/month
-```
+With moderate traffic (50K requests): $1-$2 a month.
 
 **Additional Site:** The chrisbinnie.co.uk domain achieves identical security and performance scores using the same architecture and security header configuration.
 
-**Key Insight:** Perfect scores across all testing platforms achieved with minimal infrastructure cost and zero dependencies. Total page weight of 22.8 KB enables instant loading globally via CloudFront edge caching.
+**Key Insight:** The site gets top scores on every testing platform with minimal infrastructure cost and zero dependencies. At 22.8 KB, the page loads almost instantly worldwide from CloudFront's edge caches.
 
 ---
 
@@ -626,7 +618,12 @@ echo "Running security audit for $DOMAIN on $DATE"
 
 # Check SSL Labs grade
 echo "Checking SSL configuration..."
-curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN" > "$REPORT_DIR/ssllabs-$DATE.json"
+# The first call starts a scan and returns "IN_PROGRESS"; poll until READY
+curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN&startNew=on" > /dev/null
+until curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN&all=done" \
+      | tee "$REPORT_DIR/ssllabs-$DATE.json" | grep -qE '"status":"(READY|ERROR)"'; do
+  sleep 30
+done
 
 # Check security headers
 echo "Checking security headers..."
@@ -645,7 +642,7 @@ echo "Security audit complete. Reports saved to $REPORT_DIR"
 
 ### Performance Monitoring
 
-Set up continuous performance monitoring using this simple script, alter it in any way that helps. Even just logging the history of scores periodically can help make historical comparisons if something breaks.
+Set up continuous performance monitoring with this simple script, and adapt it however suits you. Even just logging scores regularly gives you a history to compare against if something breaks.
 
 ```bash
 #!/bin/bash
@@ -655,8 +652,9 @@ DOMAIN="www.chrisbinnie.com"
 LIGHTHOUSE_API_KEY="your-api-key"
 
 # Run Lighthouse audit
-curl -X POST \
-  "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://$DOMAIN&strategy=mobile&key=$LIGHTHOUSE_API_KEY" \
+# The API takes GET, not POST; list each category or only Performance is returned
+curl -s \
+  "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://$DOMAIN&strategy=mobile&category=performance&category=accessibility&category=seo&category=best-practices&key=$LIGHTHOUSE_API_KEY" \
   -o lighthouse-report.json
 
 # Parse results
@@ -711,7 +709,9 @@ DISTRIBUTION_ID="YOUR-DISTRIBUTION-ID"
 
 echo "Starting deployment..."
 
-# Sync files to S3 with appropriate cache headers
+# Sync files to S3 with appropriate cache headers.
+# "immutable" is only safe if a file's NAME changes whenever its content does
+# (e.g. styles.3f9a1c.css). See the note below.
 aws s3 sync ./public/ $BUCKET \
   --delete \
   --cache-control "public, max-age=31536000, immutable" \
@@ -736,11 +736,13 @@ aws cloudfront create-invalidation \
 echo "Deployment complete!"
 ```
 
+**A gotcha with `immutable`:** it tells browsers never to re-check a file for a year. A CloudFront invalidation clears the edge, but not the copies already in visitors' browsers. So if `styles.css` keeps the same name and you change it, returning visitors keep the old version for up to a year. Either put a content hash in the filename (and update the HTML reference in the build), or drop `immutable` and use a shorter `max-age` for files whose names don't change.
+
 ---
 
 ## Conclusion and Next Steps {#conclusion}
 
-In my experience achieving perfect website security, performance and SEO scores is entirely achievable through architectural simplicity, comprehensive security headers and modern hosting infrastructure. The examples of chrisbinnie.com and chrisbinnie.co.uk demonstrate that professional results don't require complex solutions or significant investment.
+In my experience, perfect website security, performance and SEO scores are entirely achievable through architectural simplicity, comprehensive security headers and modern hosting infrastructure. The examples of chrisbinnie.com and chrisbinnie.co.uk demonstrate that professional results don't require complex solutions or significant investment.
 
 ### Things To Think About
 
@@ -811,7 +813,7 @@ Track these metrics monthly:
 
 **Security Metrics:**
 - SSL Labs grade (target: A+)
-- Mozilla Observatory score (target: 120/100)
+- Mozilla Observatory score (target: 120/100 or higher)
 - SecurityHeaders.com grade (target: A+)
 - Zero security incidents
 - No mixed content warnings
@@ -859,11 +861,11 @@ Track these metrics monthly:
 
 The journey to perfect website security, performance and SEO scores begins with architectural decisions. By choosing static site hosting on AWS S3 and CloudFront, implementing comprehensive security headers through CloudFront Functions and optimising every aspect of content delivery, you can achieve enterprise-level professional results—for monthly costs of $1-$2.
 
-The real-world examples presented demonstrate that these aren't theoretical ideals but practical, proven architectures delivering exceptional results in production environments. With total monthly costs under $2, zero dependencies to maintain and perfect scores across all testing platforms, this approach represents the optimal balance of security, performance, cost and maintenance overhead.
+The real-world examples presented demonstrate that these aren't theoretical ideals but practical, proven architectures delivering exceptional results in production environments. With total monthly costs under $2, zero dependencies to maintain and top scores across all testing platforms, this approach represents the optimal balance of security, performance, cost and maintenance overhead.
 
 Whether building a personal portfolio, company website or documentation platform, these principles and implementation strategies provide a roadmap to excellence. Start with the foundation, implement security comprehensively, optimise performance relentlessly and maintain your infrastructure diligently. The result will be a website that excels in every measurable metric whilst requiring minimal ongoing attention and delivering enterprise-level performance.
 
-2026 update: PageSpeed now reports 94% for accessibility, not 96%. Mozilla Observatory now ranks the sites 125/100!
+**2026 update:** PageSpeed now scores accessibility at 94, down from 96, and Mozilla Observatory now scores the sites 125/100!
 
 ---
 
