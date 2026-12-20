@@ -16,7 +16,6 @@ Learn how to achieve perfect scores for website security, performance and SEO us
 Achieving enterprise-level website security, performance and SEO scores is not only possible but, somewhat surprisingly, really cost-effective. The information in this guide was hard-won and demonstrates how to build websites that achieve:
 
 - **SSL Labs Grade:** A+
-
 - **Mozilla HTTP Observatory:** 125/100 (the scale awards bonus points above 100)
 - **Google PageSpeed:** 100/100 (both mobile and desktop and 3/3 for agentic browsing)
 - **Google Lighthouse:** 100 for Performance, Best Practices and SEO; 94 for Accessibility (see the 2026 update at the end)
