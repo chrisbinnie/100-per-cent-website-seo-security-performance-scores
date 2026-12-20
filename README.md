@@ -7,10 +7,6 @@ Learn how to achieve perfect scores for website security, performance and SEO us
 
 **Last Updated:** 20th December 2026<br>
 
-
-=======
-
-
 **Author:** Chris Binnie, cybersecurity consultant, author & writer
 
 ---
