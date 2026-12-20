@@ -614,10 +614,13 @@ echo "Running security audit for $DOMAIN on $DATE"
 
 # Check SSL Labs grade
 echo "Checking SSL configuration..."
+
 # The first call starts a scan and returns "IN_PROGRESS"; poll until READY
 curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN&startNew=on" > /dev/null
-until curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN&all=done" \
-      | tee "$REPORT_DIR/ssllabs-$DATE.json" | grep -qE '"status":"(READY|ERROR)"'; do
+for attempt in {1..20}; do
+  curl -s "https://api.ssllabs.com/api/v3/analyze?host=$DOMAIN&all=done" > "$REPORT_DIR/ssllabs-$DATE.json"
+  grep -qE '"status": ?"(READY|ERROR)"' "$REPORT_DIR/ssllabs-$DATE.json" && break
+  [ "$attempt" -eq 20 ] && echo "SSL Labs scan didn't finish; try again later"
   sleep 30
 done
 
