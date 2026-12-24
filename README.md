@@ -5,7 +5,7 @@ Learn how to achieve perfect scores for website security, performance and SEO us
 
 **Plain English version:** [a short version of this guide in plain English](plain-english.md)
 
-**Last Updated:** 20th December 2026<br>
+**Last Updated:** 24th December 2026<br>
 
 **Author:** Chris Binnie, cybersecurity consultant, author & writer
 
@@ -871,6 +871,7 @@ Whether building a personal portfolio, company website or documentation platform
 
 Explore these comprehensive guides for deeper insights into specific topics:
 
+- **[Sandboxing Claude Code agents using the power of Linux](https://github.com/chrisbinnie/claude-code-sandboxed)** - Prevent errant AI agents accessing data and systems they shouldn’t with less than 60 lines of code
 - **[Linux Server Security Guide](https://chrisbinnie.github.io/linux-server-security)** - Complete hardening and protection manual covering Ubuntu, CentOS, RHEL and Debian server security
 - **[Cloud Native Security Resources](https://www.chrisbinnie.com)** - Expert guidance on container security, Kubernetes hardening and DevSecOps practices
 - **[Cybersecurity Books By Chris Binnie](https://www.chrisbinnie.co.uk)** - Professional insights and practical guides on infrastructure security and threat protection
