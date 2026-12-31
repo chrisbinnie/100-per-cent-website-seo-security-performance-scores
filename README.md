@@ -1,11 +1,11 @@
 # Grade A+ Website Security, SEO & Performance By Chris Binnie
 
-Learn how to achieve perfect scores for website security, performance and SEO using AWS S3 and CloudFront, plus some of the gotchas. This article shows real-world examples achieving A+ SSL Labs, 100% PageSpeed and 125/100 Mozilla Observatory scores. I hope you find it useful.
+Learn how to achieve perfect scores for website security, performance and SEO using AWS S3 and CloudFront, plus some of the gotchas. This article shows real-world examples achieving A+ SSL Labs, 100% PageSpeed and 135/100 Mozilla Observatory scores. I hope you find it useful.
 
 
 **Plain English version:** [a short version of this guide in plain English](plain-english.md)
 
-**Last Updated:** 24th December 2026<br>
+**Last Updated:** 31st December 2026<br>
 
 **Author:** Chris Binnie, cybersecurity consultant, author & writer
 
@@ -16,9 +16,9 @@ Learn how to achieve perfect scores for website security, performance and SEO us
 Achieving enterprise-level website security, performance and SEO scores is not only possible but, somewhat surprisingly, really cost-effective. The information in this guide was hard-won and demonstrates how to build websites that achieve:
 
 - **SSL Labs Grade:** A+
-- **Mozilla HTTP Observatory:** 125/100 (the scale awards bonus points above 100)
+- **Mozilla HTTP Observatory:** 135/100 (the scale awards bonus points above 100)
 - **Google PageSpeed:** 100/100 (both mobile and desktop and 3/3 for agentic browsing)
-- **Google Lighthouse:** 100 for Performance, Best Practices and SEO; 94 for Accessibility (see the 2026 update at the end)
+- **Google Lighthouse:** 100 for Performance, Accessibility, Best Practices and SEO (see the 2026 update at the end)
 - **Security Headers:** Nine security headers configured (listed in the case study below)
 
 
@@ -524,18 +524,18 @@ Although chrisbinnie.com is a single-page website, it achieves enterprise-level 
 **Content:**
 - Ultra-minimal HTML structure
 - Essential CSS only
-- Vanilla JavaScript (no frameworks)
-- Total page weight: 22.8 KB
-- Optimised for single-page book promotion
+- No JavaScript
+- Total page weight: 64.9 KB (20.3 KB before the lazy-loaded images)
+- Single page covering AI security tools, books and background
 
 **Test Results:**
 
 | Test | Result |
 |---|---|
 | SSL Labs (Qualys) rating | A+ (certificate, protocol support, key exchange and cipher strength) |
-| Mozilla HTTP Observatory | A+, 125/100, 10 of 10 tests passed |
+| Mozilla HTTP Observatory | A+, 135/100, 12 of 12 tests passed |
 | PageSpeed Insights: Performance | 100 |
-| PageSpeed Insights: Accessibility | 94 |
+| PageSpeed Insights: Accessibility | 100 |
 | PageSpeed Insights: Best Practices | 100 |
 | PageSpeed Insights: SEO | 100 |
 
@@ -587,7 +587,7 @@ With moderate traffic (50K requests): $1-$2 a month.
 
 **Additional Site:** The chrisbinnie.co.uk domain achieves identical security and performance scores using the same architecture and security header configuration.
 
-**Key Insight:** The site gets top scores on every testing platform with minimal infrastructure cost and zero dependencies. At 22.8 KB, the page loads almost instantly worldwide from CloudFront's edge caches.
+**Key Insight:** The site gets top scores on every testing platform with minimal infrastructure cost and zero dependencies. At 64.9 KB in total, with only 20.3 KB needed before the lazy-loaded images, the page loads almost instantly worldwide from CloudFront's edge caches.
 
 ---
 
@@ -863,7 +863,7 @@ The real-world examples presented demonstrate that these aren't theoretical idea
 
 Whether building a personal portfolio, company website or documentation platform, these principles and implementation strategies provide a roadmap to excellence. Start with the foundation, implement security comprehensively, optimise performance relentlessly and maintain your infrastructure diligently. The result will be a website that excels in every measurable metric whilst requiring minimal ongoing attention and delivering enterprise-level performance.
 
-**2026 update:** PageSpeed now scores accessibility at 94, down from 96, and Mozilla Observatory now scores the sites 125/100!
+**2026 update:** PageSpeed now scores accessibility at 100, up from 94, and Mozilla Observatory now scores the sites 135/100!
 
 ---
 
