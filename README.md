@@ -872,6 +872,8 @@ Whether building a personal portfolio, company website or documentation platform
 Explore these comprehensive guides for deeper insights into specific topics:
 
 - **[Sandboxing Claude Code agents using the power of Linux](https://github.com/chrisbinnie/claude-code-sandboxed)** - Prevent errant AI agents accessing data and systems they shouldn’t with less than 60 lines of code
+- **[Four-phase Pentest](https://github.com/chrisbinnie/four-phase-pentest)** - Natural-language, human-gated pentesting with an LLM, nmap, Metasploit and Postgres, for authorised testing only
+- **[Offload Claude to a Local LLM](https://github.com/chrisbinnie/offload-claude-to-local-llm)** - Send select queries to a small local LLM and save money on frontier model tokens
 - **[Linux Server Security Guide](https://chrisbinnie.github.io/linux-server-security)** - Complete hardening and protection manual covering Ubuntu, CentOS, RHEL and Debian server security
 - **[Cloud Native Security Resources](https://www.chrisbinnie.com)** - Expert guidance on container security, Kubernetes hardening and DevSecOps practices
 - **[Cybersecurity Books By Chris Binnie](https://www.chrisbinnie.co.uk)** - Professional insights and practical guides on infrastructure security and threat protection
