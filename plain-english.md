@@ -27,9 +27,9 @@ Free testing websites check other websites and give them a score.
 | Test | What it checks | Score |
 |---|---|---|
 | SSL Labs | The secure connection (the padlock in your browser) | A+, the top grade |
-| Mozilla Observatory | Security settings | 125 out of 100 (it gives bonus points) |
+| Mozilla Observatory | Security settings | 135 out of 100 (it gives bonus points) |
 | Google PageSpeed | Speed | 100 out of 100 |
-| Google PageSpeed | Accessibility (can everyone use it?) | 94 out of 100 |
+| Google PageSpeed | Accessibility (can everyone use it?) | 100 out of 100 |
 | Google PageSpeed | Search engines | 100 out of 100 |
 
 ---
@@ -81,11 +81,11 @@ The websites also use no code from other people. So a problem in someone else's 
 
 ## How the websites stay fast
 
-- **The pages are small.** The chrisbinnie.com home page is about 23 KB. Many websites are 100 times bigger.
+- **The pages are small.** The chrisbinnie.com home page is about 65 KB, pictures included. Many websites are 30 times bigger.
 - **Files are squeezed before sending.** This is called **compression**. It makes text files much smaller on the way to you.
 - **Pictures are made as small as possible** without looking worse.
 - **The browser is told the size of each picture.** This stops the page jumping around while it loads.
-- **Scripts wait their turn.** A script is a small program in the page. Here, scripts load without stopping the page from showing.
+- **There are no scripts.** A script is a small program in the page. With none to run, nothing holds the page up.
 
 ---
 
